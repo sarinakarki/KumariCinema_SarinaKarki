@@ -1,0 +1,102 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="WebApplication1.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Movie Booking System</title>
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Content/navbar.css") %>" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="mainForm" runat="server">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-brand">
+                    <a href="<%= ResolveUrl("~/Dashboard.aspx") %>"><i class="fas fa-clapperboard"></i> Movie Booking</a>
+                </div>
+                
+                <button class="navbar-toggle" id="navbarToggle" type="button" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="navbar-menu" id="navbarMenu">
+                    <li><a href="<%= ResolveUrl("~/Dashboard.aspx") %>">Dashboard</a></li>
+                    
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Data Management <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="<%= ResolveUrl("~/MovieDetails.aspx") %>">Movies</a></li>
+                            <li><a href="<%= ResolveUrl("~/TheatreDetails.aspx") %>">Theatres</a></li>
+                            <li><a href="<%= ResolveUrl("~/HallDetails.aspx") %>">Halls</a></li>
+                            <li><a href="<%= ResolveUrl("~/ShowTableDetails.aspx") %>">Shows</a></li>
+                            <li><a href="<%= ResolveUrl("~/SeatDetails.aspx") %>">Seats</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Transactions <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="<%= ResolveUrl("~/CustomerDetails.aspx") %>">Customers</a></li>
+                            <li><a href="<%= ResolveUrl("~/BookingDetails.aspx") %>">Bookings</a></li>
+                            <li><a href="<%= ResolveUrl("~/TicketDetails.aspx") %>">Tickets</a></li>
+                            <li><a href="<%= ResolveUrl("~/PaymentDetails.aspx") %>">Payments</a></li>
+                            <li><a href="<%= ResolveUrl("~/CancellationDetails.aspx") %>">Cancellations</a></li>
+                        </ul>
+                    </li>
+
+                    
+                </ul>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; <%: DateTime.Now.Year %> Movie Booking System. All rights reserved.</p>
+            </div>
+        </footer>
+    </form>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbarToggle = document.getElementById('navbarToggle');
+            const navbarMenu = document.getElementById('navbarMenu');
+
+            if (navbarToggle) {
+                navbarToggle.addEventListener('click', function() {
+                    navbarMenu.classList.toggle('active');
+                });
+            }
+
+            // Close menu when a link is clicked
+            const navLinks = document.querySelectorAll('.navbar-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navbarMenu.classList.remove('active');
+                });
+            });
+
+            // Dropdown functionality
+            const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const parent = this.parentElement;
+                    parent.classList.toggle('open');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
